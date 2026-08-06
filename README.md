@@ -40,8 +40,13 @@ foreach ($result as $pair) {
 ### Maximization
 
 ```php
-$solver = new Hungarian(Hungarian::MODE_MAXIMIZE);
+use Oizys\Hungarian\Hungarian;
+use Oizys\Hungarian\Mode;
+
+$solver = new Hungarian(Mode::Maximize);
 ```
+
+`Hungarian::MODE_MINIMIZE` and `Hungarian::MODE_MAXIMIZE` string constants are still accepted but deprecated in favor of `Mode::Minimize` and `Mode::Maximize`.
 
 ### Rectangular matrices
 

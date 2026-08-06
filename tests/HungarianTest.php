@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use InvalidArgumentException;
 use Oizys\Hungarian\Hungarian;
 use Oizys\Hungarian\InvalidMatrixException;
+use Oizys\Hungarian\Mode;
 use Oizys\Hungarian\Result;
 
 // ---------------------------------------------------------------
@@ -96,7 +98,7 @@ test('negative values', function (): void {
 // ---------------------------------------------------------------
 
 test('maximize 3x3', function (): void {
-    $result = (new Hungarian(Hungarian::MODE_MAXIMIZE))->solve([
+    $result = (new Hungarian(Mode::Maximize))->solve([
         [10, 5, 13],
         [3, 7, 2],
         [8, 12, 6],
@@ -105,7 +107,7 @@ test('maximize 3x3', function (): void {
     expect($result->cost())->toBe(28);
 });
 
-test('maximize 2x2', function (): void {
+test('maximize 2x2 using deprecated string constant', function (): void {
     $result = (new Hungarian(Hungarian::MODE_MAXIMIZE))->solve([[1, 2], [3, 4]]);
 
     expect($result->cost())->toBe(5);
@@ -373,4 +375,4 @@ test('jagged matrix throws', function (): void {
 
 test('invalid mode throws', function (): void {
     new Hungarian('invalid');
-})->throws(\InvalidArgumentException::class, 'Invalid mode');
+})->throws(InvalidArgumentException::class, 'Mode::Minimize or Mode::Maximize');

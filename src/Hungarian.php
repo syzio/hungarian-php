@@ -4,29 +4,39 @@ declare(strict_types=1);
 
 namespace Oizys\Hungarian;
 
+use Deprecated;
 use InvalidArgumentException;
 
 /**
- * Kuhn-Munkres (Hungarian) algorithm for the assignment problem.
+ * Kuhn-Munkres (Hungarian) algorithm for the assignment problem, O(n^3).
  *
- * Solves the problem of optimally assigning workers to jobs given
- * a cost matrix, in O(n^3) time. Supports square and rectangular matrices,
- * and INF values to mark forbidden assignments.
+ * Supports square/rectangular matrices, INF for forbidden cells, and
+ * minimize/maximize via Mode.
  */
 class Hungarian
 {
+    #[Deprecated(message: 'use Mode::Minimize instead', since: '1.1.0')]
     public const string MODE_MINIMIZE = 'minimize';
 
+    #[Deprecated(message: 'use Mode::Maximize instead', since: '1.1.0')]
     public const string MODE_MAXIMIZE = 'maximize';
 
+    private readonly Mode $mode;
+
     /**
-     * @throws InvalidArgumentException If mode is invalid.
+     * @param  string|Mode  $mode  String accepted for BC with the deprecated MODE_* constants.
+     *
+     * @throws InvalidArgumentException If $mode is an invalid string.
      */
-    public function __construct(private readonly string $mode = self::MODE_MINIMIZE)
+    public function __construct(string|Mode $mode = Mode::Minimize)
     {
-        if ($mode !== self::MODE_MINIMIZE && $mode !== self::MODE_MAXIMIZE) {
-            throw new InvalidArgumentException("Invalid mode \"{$mode}\". Use Hungarian::MODE_MINIMIZE or Hungarian::MODE_MAXIMIZE.");
+        if (\is_string($mode)) {
+            $mode = Mode::tryFrom($mode) ?? throw new InvalidArgumentException(
+                "The mode must be Mode::Minimize or Mode::Maximize, \"{$mode}\" given."
+            );
         }
+
+        $this->mode = $mode;
     }
 
     /**
@@ -58,7 +68,7 @@ class Hungarian
         $matrix = $this->sanitize($matrix, $rows, $cols);
 
         // For maximization, negate the matrix so we can always minimize.
-        if ($this->mode === self::MODE_MAXIMIZE) {
+        if ($this->mode === Mode::Maximize) {
             $matrix = $this->negate($matrix);
         }
 
