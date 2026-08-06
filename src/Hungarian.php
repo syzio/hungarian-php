@@ -43,13 +43,13 @@ class Hungarian
     {
         $this->validate($matrix);
 
-        $rows = count($matrix);
+        $rows = \count($matrix);
 
         if ($rows === 0) {
             return new Result([], 0);
         }
 
-        $cols = count($matrix[0]);
+        $cols = \count($matrix[0]);
 
         // Keep a reference to the original for cost calculation and INF detection.
         $original = $matrix;
@@ -242,7 +242,7 @@ class Hungarian
      */
     private function validate(array $matrix): void
     {
-        $rows = count($matrix);
+        $rows = \count($matrix);
 
         if ($rows === 0) {
             return;
@@ -254,12 +254,12 @@ class Hungarian
 
         $cols = null;
         foreach ($matrix as $ri => $row) {
-            if (! is_array($row)) {
-                $type = gettype($row);
+            if (! \is_array($row)) {
+                $type = \gettype($row);
                 throw new InvalidMatrixException("Row {$ri} must be an array, got {$type}.");
             }
 
-            $length = count($row);
+            $length = \count($row);
 
             if ($length === 0) {
                 throw new InvalidMatrixException("Row {$ri} must not be empty.");
@@ -276,8 +276,8 @@ class Hungarian
             }
 
             foreach ($row as $ci => $value) {
-                if (! is_int($value) && ! is_float($value)) {
-                    $type = gettype($value);
+                if (! \is_int($value) && ! \is_float($value)) {
+                    $type = \gettype($value);
                     throw new InvalidMatrixException("Value at [{$ri}][{$ci}] must be int or float, got {$type}.");
                 }
             }

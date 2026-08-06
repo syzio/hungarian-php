@@ -155,7 +155,7 @@ test('result countable', function (): void {
     $result = (new Hungarian)->solve([[0, 100, 100], [100, 0, 100], [100, 100, 0]]);
 
     expect($result)->toHaveCount(3);
-    expect(count($result))->toBe(3);
+    expect(\count($result))->toBe(3);
 });
 
 test('result iterable', function (): void {

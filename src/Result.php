@@ -62,7 +62,7 @@ class Result implements Countable, IteratorAggregate, JsonSerializable, Stringab
 
     public function count(): int
     {
-        return count($this->assignments);
+        return \count($this->assignments);
     }
 
     /**
@@ -86,8 +86,6 @@ class Result implements Countable, IteratorAggregate, JsonSerializable, Stringab
 
     public function __toString(): string
     {
-        $n = count($this->assignments);
-
-        return "{$n} assignments, cost: {$this->cost}";
+        return "{$this->count()} assignments, cost: {$this->cost()}";
     }
 }
