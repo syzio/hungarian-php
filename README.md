@@ -65,6 +65,8 @@ $result = $solver->solve([
 ]);
 ```
 
+`INF` is the only accepted non-finite value. `-INF` and `NAN` are rejected with an `InvalidMatrixException`.
+
 ## Requirements
 
 PHP 8.3+

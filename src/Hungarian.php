@@ -241,7 +241,8 @@ class Hungarian
     }
 
     /**
-     * Validate matrix structure: sequential keys, consistent row lengths, numeric values.
+     * Validate matrix structure: sequential keys, consistent row lengths, and
+     * finite int/float values (INF is allowed as a forbidden-cell marker).
      *
      * @param  array<mixed>  $matrix
      *
@@ -256,14 +257,14 @@ class Hungarian
         }
 
         if (! array_is_list($matrix)) {
-            throw new InvalidMatrixException('Matrix must be a sequential integer-indexed array.');
+            throw new InvalidMatrixException('The matrix must be a sequential, integer-indexed array.');
         }
 
         $cols = null;
         foreach ($matrix as $ri => $row) {
             if (! \is_array($row)) {
                 $type = \gettype($row);
-                throw new InvalidMatrixException("Row {$ri} must be an array, got {$type}.");
+                throw new InvalidMatrixException("Row {$ri} must be an array, {$type} given.");
             }
 
             $length = \count($row);
@@ -273,19 +274,24 @@ class Hungarian
             }
 
             if (! array_is_list($row)) {
-                throw new InvalidMatrixException("Row {$ri} must be a sequential integer-indexed array.");
+                throw new InvalidMatrixException("Row {$ri} must be a sequential, integer-indexed array.");
             }
 
             if ($cols === null) {
                 $cols = $length;
             } elseif ($length !== $cols) {
-                throw new InvalidMatrixException("All rows must have the same number of columns. Row 0 has {$cols} columns, row {$ri} has {$length}.");
+                throw new InvalidMatrixException("Row {$ri} must have {$cols} columns, {$length} given.");
             }
 
             foreach ($row as $ci => $value) {
                 if (! \is_int($value) && ! \is_float($value)) {
                     $type = \gettype($value);
-                    throw new InvalidMatrixException("Value at [{$ri}][{$ci}] must be int or float, got {$type}.");
+                    throw new InvalidMatrixException("The value at [{$ri}][{$ci}] must be an int or float, {$type} given.");
+                }
+
+                if (\is_float($value) && ! is_finite($value) && $value !== INF) {
+                    $nan = is_nan($value) ? 'NAN' : '-INF';
+                    throw new InvalidMatrixException("The value at [{$ri}][{$ci}] must be finite, {$nan} given.");
                 }
             }
         }

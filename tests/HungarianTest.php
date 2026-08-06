@@ -380,7 +380,15 @@ test('associative column keys throw', function (): void {
 
 test('jagged matrix throws', function (): void {
     (new Hungarian)->solve([[1, 2, 3], [4, 5, 6], [7, 8]]);
-})->throws(InvalidMatrixException::class, 'same number of columns');
+})->throws(InvalidMatrixException::class, 'Row 2 must have 3 columns');
+
+test('NAN value throws', function (): void {
+    (new Hungarian)->solve([[NAN, 1], [1, 1]]);
+})->throws(InvalidMatrixException::class, 'NAN');
+
+test('negative INF value throws', function (): void {
+    (new Hungarian)->solve([[-INF, 1], [1, 1]]);
+})->throws(InvalidMatrixException::class, '-INF');
 
 test('invalid mode throws', function (): void {
     new Hungarian('invalid');
