@@ -110,67 +110,69 @@ class Hungarian
      */
     private function munkres(array $matrix, int $n): array
     {
+        // Potentials that keep every reduced cost non-negative.
         $u = array_fill(0, $n + 1, 0);
         $v = array_fill(0, $n + 1, 0);
-        $p = array_fill(0, $n + 1, 0);
-        $way = array_fill(0, $n + 1, 0);
+
+        // Row assigned to each column (0 = none), and each column's predecessor for backtracking.
+        $match = array_fill(0, $n + 1, 0);
+        $parent = array_fill(0, $n + 1, 0);
 
         for ($i = 1; $i <= $n; $i++) {
-            $minv = array_fill(0, $n + 1, INF);
-            $used = array_fill(0, $n + 1, false);
+            $slack = array_fill(0, $n + 1, INF);
+            $visited = array_fill(0, $n + 1, false);
 
-            $p[0] = $i;
-            $j0 = 0;
+            $match[0] = $i;
+            $col = 0;
 
             do {
-                $used[$j0] = true;
-                $i0 = $p[$j0];
+                $visited[$col] = true;
+                $row = $match[$col];
                 $delta = INF;
-                $j1 = 0;
+                $next = 0;
 
                 for ($j = 1; $j <= $n; $j++) {
-                    if ($used[$j]) {
+                    if ($visited[$j]) {
                         continue;
                     }
 
-                    $cur = $matrix[$i0 - 1][$j - 1] - $u[$i0] - $v[$j];
+                    $reduced = $matrix[$row - 1][$j - 1] - $u[$row] - $v[$j];
 
-                    if ($cur < $minv[$j]) {
-                        $minv[$j] = $cur;
-                        $way[$j] = $j0;
+                    if ($reduced < $slack[$j]) {
+                        $slack[$j] = $reduced;
+                        $parent[$j] = $col;
                     }
 
-                    if ($minv[$j] < $delta) {
-                        $delta = $minv[$j];
-                        $j1 = $j;
+                    if ($slack[$j] < $delta) {
+                        $delta = $slack[$j];
+                        $next = $j;
                     }
                 }
 
                 for ($j = 0; $j <= $n; $j++) {
-                    if ($used[$j]) {
-                        $u[$p[$j]] += $delta;
+                    if ($visited[$j]) {
+                        $u[$match[$j]] += $delta;
                         $v[$j] -= $delta;
                     } else {
-                        $minv[$j] -= $delta;
+                        $slack[$j] -= $delta;
                     }
                 }
 
-                $j0 = $j1;
-            } while ($p[$j0] !== 0);
+                $col = $next;
+            } while ($match[$col] !== 0);
 
+            // Flip the matching along the augmenting path.
             do {
-                $j1 = $way[$j0];
-                $p[$j0] = $p[$j1];
-                $j0 = $j1;
-            } while ($j0 !== 0);
+                $next = $parent[$col];
+                $match[$col] = $match[$next];
+                $col = $next;
+            } while ($col !== 0);
         }
 
-        $result = [];
+        $result = array_fill(0, $n, [0, 0]);
         for ($j = 1; $j <= $n; $j++) {
-            $result[] = [$p[$j] - 1, $j - 1];
+            $result[$match[$j] - 1] = [$match[$j] - 1, $j - 1];
         }
-
-        usort($result, static fn (array $a, array $b): int => $a[0] - $b[0]);
 
         return $result;
     }
