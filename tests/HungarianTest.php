@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use InvalidArgumentException;
 use Oizys\Hungarian\Hungarian;
 use Oizys\Hungarian\InvalidMatrixException;
 use Oizys\Hungarian\Mode;
@@ -111,6 +110,16 @@ test('maximize 2x2 using deprecated string constant', function (): void {
     $result = (new Hungarian(Hungarian::MODE_MAXIMIZE))->solve([[1, 2], [3, 4]]);
 
     expect($result->cost())->toBe(5);
+});
+
+test('maximize with INF forbidden cell', function (): void {
+    $result = (new Hungarian(Mode::Maximize))->solve([
+        [1, INF],
+        [1, 1],
+    ]);
+
+    expect($result->cost())->toBe(2);
+    expect($result)->toHaveCount(2);
 });
 
 // ---------------------------------------------------------------

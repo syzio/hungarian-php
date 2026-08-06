@@ -61,18 +61,15 @@ class Hungarian
 
         $cols = \count($matrix[0]);
 
-        // Keep a reference to the original for cost calculation and INF detection.
         $original = $matrix;
 
-        // Replace INF with a large finite sentinel to avoid NaN in arithmetic.
-        $matrix = $this->sanitize($matrix, $rows, $cols);
-
-        // For maximization, negate the matrix so we can always minimize.
+        // Negate before sanitizing, or a forbidden cell becomes the *most* attractive once minimized.
         if ($this->mode === Mode::Maximize) {
             $matrix = $this->negate($matrix);
         }
 
-        // Pad to square if rectangular.
+        $matrix = $this->sanitize($matrix, $rows, $cols);
+
         $n = max($rows, $cols);
         if ($rows !== $cols) {
             $matrix = $this->pad($matrix, $rows, $cols, $n);
@@ -80,23 +77,23 @@ class Hungarian
 
         $raw = $this->munkres($matrix, $n);
 
-        // Filter out dummy rows/columns and forbidden (INF) assignments.
+        // Drop dummy rows/columns from padding and forbidden (INF) assignments.
         $assignments = [];
         $cost = 0;
         foreach ($raw as $pair) {
-            $r = $pair[0];
-            $c = $pair[1];
+            $row = $pair[0];
+            $col = $pair[1];
 
-            if ($r >= $rows || $c >= $cols) {
+            if ($row >= $rows || $col >= $cols) {
                 continue;
             }
 
-            if (is_infinite($original[$r][$c])) {
+            if (is_infinite($original[$row][$col])) {
                 continue;
             }
 
             $assignments[] = $pair;
-            $cost += $original[$r][$c];
+            $cost += $original[$row][$col];
         }
 
         return new Result($assignments, $cost);
