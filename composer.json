@@ -14,7 +14,7 @@
   },
   "require-dev": {
     "laravel/pint": "^1.30",
-    "pestphp/pest": "^5.0",
+    "pestphp/pest": "^4.4",
     "phpstan/phpstan": "^2.2"
   },
   "autoload": {
