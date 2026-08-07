@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.2](https://github.com/syzio/hungarian-php/compare/1.1.1...1.1.2) (2026-08-07)
+
+### Bug Fixes
+
+* restore php 8.3 tests ([d151605](https://github.com/syzio/hungarian-php/commit/d1516053b12c49a1ef04395d5f95e8d60fda8e73))
+
 ## [1.1.1](https://github.com/syzio/hungarian-php/compare/1.1.0...1.1.1) (2026-08-07)
 
 ## [1.1.0](https://github.com/syzio/hungarian-php/compare/1.0.2...1.1.0) (2026-08-07)
