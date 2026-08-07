@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0](https://github.com/syzio/hungarian-php/compare/1.0.2...1.1.0) (2026-08-07)
+
+### Features
+
+* add Mode enum, deprecate Hungarian::MODE_* string constants ([95da1ce](https://github.com/syzio/hungarian-php/commit/95da1cedbb08998b41ab6ae943da8773dadca0c3))
+* reject NaN and -INF matrix values ([9cdb176](https://github.com/syzio/hungarian-php/commit/9cdb17683ea0d51710ddfc3cd76ac0ca65653ad0))
+
+### Bug Fixes
+
+* negate before sanitizing so INF cells stay forbidden under maximize ([84f0bd1](https://github.com/syzio/hungarian-php/commit/84f0bd13d92bd70f73721f586e3761fb70c1e23e))
+
 ## [1.0.2](https://github.com/syzio/hungarian-php/compare/1.0.1...1.0.2) (2026-02-07)
 
 ### Bug Fixes
