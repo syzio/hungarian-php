@@ -30,11 +30,6 @@
       "Oizys\\Hungarian\\": "src/"
     }
   },
-  "autoload-dev": {
-    "psr-4": {
-      "Tests\\": "tests/"
-    }
-  },
   "scripts": {
     "lint": "pint --parallel",
     "test:style": "pint --parallel --test --no-ansi",
