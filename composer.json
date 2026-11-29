@@ -43,7 +43,7 @@
     ],
     "release": [
       "Composer\\Config::disableProcessTimeout",
-      "npx --yes -p release-it@^21 -p @release-it/conventional-changelog@^12 release-it --github.release --github.web --plugins.@release-it/conventional-changelog.preset=conventionalcommits --plugins.@release-it/conventional-changelog.infile=CHANGELOG.md"
+      "npx --yes -p release-it@^21 -p @release-it/conventional-changelog@^12 release-it --ci --github.release --github.web --plugins.@release-it/conventional-changelog.preset=conventionalcommits --plugins.@release-it/conventional-changelog.infile=CHANGELOG.md"
     ]
   },
   "config": {
