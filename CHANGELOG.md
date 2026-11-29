@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1](https://github.com/syzio/hungarian-php/compare/1.2.0...1.2.1) (2026-11-29)
+
+### Bug Fixes
+
+* **ci:** run release-it in ci mode ([7a13c1b](https://github.com/syzio/hungarian-php/commit/7a13c1be05ea512741a67f865a6e276243a304ff))
+
 ## [1.2.0](https://github.com/syzio/hungarian-php/compare/1.1.2...1.2.0) (2026-11-29)
 
 ### Features
