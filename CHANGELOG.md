@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.0](https://github.com/syzio/hungarian-php/compare/1.1.2...1.2.0) (2026-11-29)
+
+### Features
+
+* support PHP 8.6 ([e68ef17](https://github.com/syzio/hungarian-php/commit/e68ef17c3190273963204a8ed71d9212a9e1f906))
+
+### Bug Fixes
+
+* **ci:** split lint and test jobs, add lowest deps and coverage job ([106911a](https://github.com/syzio/hungarian-php/commit/106911a94d5d261b1988d87f10df0785e738729e))
+* **tests:** rewrite suite with datasets and brute-force check ([13b7ea8](https://github.com/syzio/hungarian-php/commit/13b7ea897dcc18fcbb0d9e5c759fa913ed4f10c4))
+
 ## [1.1.2](https://github.com/syzio/hungarian-php/compare/1.1.1...1.1.2) (2026-08-07)
 
 ### Bug Fixes
