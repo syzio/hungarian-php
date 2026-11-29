@@ -2,31 +2,39 @@ name: Tests
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  tests:
+  lint:
+    name: Style & static analysis
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: true
-      matrix:
-        php: [8.3, 8.4, 8.5, 8.6]
-
-    name: PHP ${{ matrix.php }}
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
-          tools: composer:v2
-          coverage: xdebug
+          php-version: '8.5'
+          coverage: none
 
       - name: Install Dependencies
-        run: composer update --prefer-stable --no-interaction --no-progress --no-ansi
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: highest
 
       - name: Style
         run: composer test:style
@@ -34,5 +42,46 @@ jobs:
       - name: Static Analysis
         run: composer test:static
 
+  tests:
+    name: PHP ${{ matrix.php }} (${{ matrix.dependencies }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+        dependencies: [highest]
+        include:
+          - php: '8.3'
+            dependencies: lowest
+          - php: '8.6'
+            dependencies: lowest
+          - php: '8.5'
+            dependencies: highest
+            coverage: pcov
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: ${{ matrix.coverage || 'none' }}
+
+      - name: Install Dependencies
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
+
       - name: Tests
+        if: ${{ !matrix.coverage }}
         run: composer test:unit
+
+      - name: Tests with coverage
+        if: ${{ matrix.coverage }}
+        run: composer test:coverage

@@ -39,7 +39,8 @@
     "lint": "pint --parallel",
     "test:style": "pint --parallel --test --no-ansi",
     "test:static": "phpstan --no-ansi",
-    "test:unit": "XDEBUG_MODE=coverage pest --parallel --coverage",
+    "test:unit": "pest",
+    "test:coverage": "pest --coverage --min=100",
     "test": [
       "@test:style",
       "@test:static",
