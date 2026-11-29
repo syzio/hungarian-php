@@ -1,6 +1,3 @@
-/.cursor/
-/.idea/
 /.zed/
 /vendor/
-.DS_Store
-composer.lock
+/composer.lock
