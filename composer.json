@@ -2,12 +2,20 @@
   "$schema": "https://getcomposer.org/schema.json",
   "name": "oizys/hungarian",
   "description": "Kuhn-Munkres (Hungarian) algorithm for the assignment problem",
-  "version": "1.1.2",
+  "keywords": [
+    "hungarian",
+    "munkres",
+    "kuhn-munkres",
+    "assignment-problem",
+    "algorithm",
+    "optimization"
+  ],
   "type": "library",
   "license": "MIT",
   "homepage": "https://github.com/syzio/hungarian-php",
   "support": {
-    "issues": "https://github.com/syzio/hungarian-php/issues"
+    "issues": "https://github.com/syzio/hungarian-php/issues",
+    "source": "https://github.com/syzio/hungarian-php"
   },
   "require": {
     "php": "^8.3"
@@ -40,11 +48,8 @@
   },
   "config": {
     "sort-packages": true,
-    "preferred-install": "dist",
     "allow-plugins": {
       "pestphp/pest-plugin": true
     }
-  },
-  "minimum-stability": "dev",
-  "prefer-stable": true
+  }
 }
